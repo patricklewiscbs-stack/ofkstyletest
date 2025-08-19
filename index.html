@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OFKstyle Detailing - Precision. Protection. Pure OFKstyle.</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>tailwind.config={theme:{extend:{colors:{primary:'#0066FF',secondary:'#E8E8E8'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&family=Pacifico&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+<style>
+:where([class^="ri-"])::before { content: "\f3c2"; }
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+body {
+font-family: 'Inter', sans-serif;
+background-color: #121212;
+color: #E8E8E8;
+overflow-x: hidden;
+}
+img { max-width: 100%; height: auto; }
+.service-card { perspective: 1000px; min-height: 280px; }
+@media (max-width: 640px) {
+.hero-bg { background-attachment: scroll; }
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+.service-card { min-height: 240px; }
+}
+@media (prefers-reduced-motion: reduce) {
+* { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+.lazy-load { opacity: 0; transition: opacity 0.3s ease-in; }
+.lazy-load.loaded { opacity: 1; }
+h1, h2, h3, h4, h5, h6 {
+font-family: 'Montserrat', sans-serif;
+}
+.hero-bg {
+background: linear-gradient(135deg, rgba(0,102,255,0.1) 0%, rgba(18,18,18,0.9) 50%, rgba(0,0,0,0.95) 100%),
+url('https://static.readdy.ai/image/2a5369abd46b0e0286e3d1c6578354e9/2d28736158abf25272721a9f8d3b207e.jfif');
+background-size: cover;
+background-position: center;
+background-attachment: fixed;
+}
+.glass-effect {
+background: rgba(255, 255, 255, 0.05);
+backdrop-filter: blur(10px);
+border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.glow-effect {
+box-shadow: 0 0 20px rgba(0, 102, 255, 0.3);
+}
+.shine-effect {
+position: relative;
+overflow: hidden;
+}
+.shine-effect::before {
+content: '';
+position: absolute;
+top: 0;
+left: -100%;
+width: 100%;
+height: 100%;
+background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+transition: left 0.5s;
+}
+.shine-effect:hover::before {
+left: 100%;
+}
+.animate-float {
+animation: float 6s ease-in-out infinite;
+}
+@keyframes float {
+0%, 100% { transform: translateY(0px); }
+50% { transform: translateY(-20px); }
+}
+.animate-pulse-glow {
+animation: pulse-glow 2s ease-in-out infinite alternate;
+}
+@keyframes pulse-glow {
+from { box-shadow: 0 0 20px rgba(0, 102, 255, 0.3); }
+to { box-shadow: 0 0 40px rgba(0, 102, 255, 0.6); }
+}
+.typing-effect {
+overflow: hidden;
+border-right: 2px solid #0066FF;
+white-space: nowrap;
+animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+}
+@keyframes typing {
+from { width: 0; }
+to { width: 100%; }
+}
+@keyframes blink-caret {
+from, to { border-color: transparent; }
+50% { border-color: #0066FF; }
+}
+.scroll-reveal {
+opacity: 0;
+transform: translateY(50px);
+transition: all 0.8s ease-out;
+}
+.scroll-reveal.revealed {
+opacity: 1;
+transform: translateY(0);
+}
+.service-card {
+perspective: 1000px;
+height: 300px;
+}
+.service-card-inner {
+position: relative;
+width: 100%;
+height: 100%;
+text-align: center;
+transition: transform 0.8s;
+transform-style: preserve-3d;
+}
+.service-card:hover .service-card-inner {
+transform: rotateY(180deg);
+}
+.service-card-front, .service-card-back {
+position: absolute;
+width: 100%;
+height: 100%;
+backface-visibility: hidden;
+border-radius: 16px;
+padding: 2rem;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+}
+.service-card-back {
+transform: rotateY(180deg);
+background: linear-gradient(135deg, #0066FF, #004CC7);
+}
+.comparison-slider {
+position: relative;
+overflow: hidden;
+cursor: ew-resize;
+}
+.comparison-overlay {
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+overflow: hidden;
+}
+.comparison-handle {
+position: absolute;
+top: 50%;
+transform: translateY(-50%);
+width: 4px;
+height: 100%;
+background: #0066FF;
+cursor: ew-resize;
+z-index: 10;
+}
+.comparison-handle::before {
+content: '';
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+width: 40px;
+height: 40px;
+background: #0066FF;
+border-radius: 50%;
+box-shadow: 0 0 20px rgba(0, 102, 255, 0.5);
+}
+.testimonial-card {
+background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+backdrop-filter: blur(10px);
+border: 1px solid rgba(255,255,255,0.1);
+transform: scale(0.9);
+opacity: 0.7;
+transition: all 0.5s ease;
+}
+.testimonial-card.active {
+transform: scale(1);
+opacity: 1;
+}
+.faq-item {
+border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.faq-content {
+max-height: 0;
+overflow: hidden;
+transition: max-height 0.3s ease-out;
+}
+.faq-item.active .faq-content {
+max-height: 200px;
+}
+.gallery-item {
+transition: transform 0.3s ease;
+cursor: pointer;
+}
+.gallery-item:hover {
+transform: scale(1.05);
+}
+.floating-label {
+position: absolute;
+left: 1rem;
+top: 1rem;
+transition: all 0.3s ease;
+pointer-events: none;
+color: #888;
+}
+.form-input:focus + .floating-label,
+.form-input:not(:placeholder-shown) + .floating-label {
+top: -0.5rem;
+left: 0.75rem;
+font-size: 0.75rem;
+color: #0066FF;
+background: #121212;
+padding: 0 0.5rem;
+}
+.ripple-effect {
+position: relative;
+overflow: hidden;
+}
+.ripple-effect::before {
+content: '';
+position: absolute;
+top: 50%;
+left: 50%;
+width: 0;
+height: 0;
+border-radius: 50%;
+background: rgba(255,255,255,0.3);
+transform: translate(-50%, -50%);
+transition: width 0.6s, height 0.6s;
+}
+.ripple-effect:active::before {
+width: 300px;
+height: 300px;
+}
+</style>
+</head>
+<body>
+<nav class="fixed top-0 w-full z-50 transition-all duration-300" id="navbar">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-16">
+<div class="flex items-center pt-3">
+<img src="https://static.readdy.ai/image/2a5369abd46b0e0286e3d1c6578354e9/4e318a4372b67573177eab3b39345e22.jfif" alt="Logo" class="h-16">
+</div>
+<div class="hidden md:flex space-x-8">
+<a href="#home" class="text-secondary hover:text-primary transition-colors duration-300">Home</a>
+<a href="#about" class="text-secondary hover:text-primary transition-colors duration-300">About</a>
+<a href="#services" class="text-secondary hover:text-primary transition-colors duration-300">Services</a>
+<a href="#gallery" class="text-secondary hover:text-primary transition-colors duration-300">Gallery</a>
+<a href="#contact" class="text-secondary hover:text-primary transition-colors duration-300">Contact</a>
+</div>
+<button class="md:hidden text-secondary hover:text-primary" id="mobile-menu-btn">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-menu-line ri-lg"></i>
+</div>
+</button>
+</div>
+</div>
+</nav>
+<section id="home" class="hero-bg min-h-screen flex items-center justify-center relative">
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-black/20 to-black/60"></div>
+<div class="relative z-10 text-center max-w-4xl mx-auto px-4">
+<h1 class="text-5xl md:text-7xl font-bold mb-6 animate-float">
+<span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+Precision. Protection.
+</span>
+<br>
+<span class="text-white">Pure OFKstyle.</span>
+</h1>
+<p class="text-xl md:text-2xl mb-8 text-secondary typing-effect max-w-2xl mx-auto">
+Premium marine detailing for the most discerning owners.
+</p>
+<button class="bg-primary hover:bg-blue-700 text-white px-8 py-4 !rounded-button text-lg font-semibold transition-all duration-300 animate-pulse-glow ripple-effect whitespace-nowrap">
+Book Your Detail Today
+</button>
+</div>
+<div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+<div class="w-6 h-6 flex items-center justify-center text-primary">
+<i class="ri-arrow-down-line ri-lg"></i>
+</div>
+</div>
+</section>
+<section id="about" class="py-20 bg-gradient-to-b from-gray-900 to-black">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+<div class="scroll-reveal">
+<h2 class="text-4xl md:text-5xl font-bold mb-8 text-white">About OFKstyle</h2>
+<p class="text-lg mb-6 text-secondary">
+With over a decade of experience in premium automotive and marine detailing, OFKstyle has become the trusted choice for luxury vehicle owners who demand perfection.
+</p>
+<p class="text-lg mb-8 text-secondary">
+Our team of certified professionals uses cutting-edge techniques and premium products to restore, protect, and enhance your valuable investments.
+</p>
+<div class="grid grid-cols-2 gap-6">
+<div class="glass-effect p-6 !rounded-lg text-center shine-effect">
+<div class="text-3xl font-bold text-primary mb-2" data-count="2500">0</div>
+<div class="text-sm text-secondary">Cars Detailed</div>
+</div>
+<div class="glass-effect p-6 !rounded-lg text-center shine-effect">
+<div class="text-3xl font-bold text-primary mb-2" data-count="850">0</div>
+<div class="text-sm text-secondary">Boats Serviced</div>
+</div>
+<div class="glass-effect p-6 !rounded-lg text-center shine-effect">
+<div class="text-3xl font-bold text-primary mb-2" data-count="12">0</div>
+<div class="text-sm text-secondary">Years Experience</div>
+</div>
+<div class="glass-effect p-6 !rounded-lg text-center shine-effect">
+<div class="text-3xl font-bold text-primary mb-2" data-count="100">0</div>
+<div class="text-sm text-secondary">% Satisfaction</div>
+</div>
+</div>
+</div>
+<div class="scroll-reveal">
+<img src="https://static.readdy.ai/image/2a5369abd46b0e0286e3d1c6578354e9/9ee407875e588e056b02f2236847595c.jfif"
+alt="OFKstyle Marine Services" class="w-full h-96 object-cover !rounded-xl shadow-2xl">
+</div>
+</div>
+</div>
+</section>
+<section id="services" class="py-20 bg-black">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16 scroll-reveal">
+<h2 class="text-4xl md:text-5xl font-bold mb-6 text-white">Our Services</h2>
+<p class="text-xl text-secondary max-w-3xl mx-auto">
+From precision detailing to complete paint restoration, we offer comprehensive services for automotive and marine vehicles
+</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<div class="service-card scroll-reveal">
+<div class="service-card-inner">
+<div class="service-card-front glass-effect">
+<div class="w-16 h-16 flex items-center justify-center text-primary mb-4">
+<i class="ri-ship-line ri-3x"></i>
+</div>
+<h3 class="text-2xl font-bold mb-4 text-white">Boat Detailing</h3>
+<p class="text-secondary">Professional marine detailing services</p>
+</div>
+<div class="service-card-back">
+<h3 class="text-2xl font-bold mb-4 text-white">Boat Detailing</h3>
+<p class="text-white">Comprehensive boat detailing including hull cleaning, deck restoration, and interior detailing for all marine vessels.</p>
+</div>
+</div>
+</div>
+<div class="service-card scroll-reveal">
+<div class="service-card-inner">
+<div class="service-card-front glass-effect">
+<div class="w-16 h-16 flex items-center justify-center text-primary mb-4">
+<i class="ri-shield-star-line ri-3x"></i>
+</div>
+<h3 class="text-2xl font-bold mb-4 text-white">Ceramic Coating</h3>
+<p class="text-secondary">Long-lasting surface protection</p>
+</div>
+<div class="service-card-back">
+<h3 class="text-2xl font-bold mb-4 text-white">Ceramic Coating</h3>
+<p class="text-white">Advanced ceramic coating application providing superior protection and lasting shine for your vehicle.</p>
+</div>
+</div>
+</div>
+<div class="service-card scroll-reveal">
+<div class="service-card-inner">
+<div class="service-card-front glass-effect">
+<div class="w-16 h-16 flex items-center justify-center text-primary mb-4">
+<i class="ri-brush-3-line ri-3x"></i>
+</div>
+<h3 class="text-2xl font-bold mb-4 text-white">Waxing</h3>
+<p class="text-secondary">Premium wax protection</p>
+</div>
+<div class="service-card-back">
+<h3 class="text-2xl font-bold mb-4 text-white">Waxing</h3>
+<p class="text-white">Professional waxing services using premium carnauba wax for deep shine and protection.</p>
+</div>
+</div>
+</div>
+<div class="service-card scroll-reveal">
+<div class="service-card-inner">
+<div class="service-card-front glass-effect">
+<div class="w-16 h-16 flex items-center justify-center text-primary mb-4">
+<i class="ri-contrast-2-line ri-3x"></i>
+</div>
+<h3 class="text-2xl font-bold mb-4 text-white">Paint Correction</h3>
+<p class="text-secondary">Expert paint restoration</p>
+</div>
+<div class="service-card-back">
+<h3 class="text-2xl font-bold mb-4 text-white">Paint Correction</h3>
+<p class="text-white">Professional paint correction to remove swirls, scratches, and imperfections for a flawless finish.</p>
+</div>
+</div>
+</div>
+<div class="service-card scroll-reveal">
+<div class="service-card-inner">
+<div class="service-card-front glass-effect">
+<div class="w-16 h-16 flex items-center justify-center text-primary mb-4">
+<i class="ri-shield-check-line ri-3x"></i>
+</div>
+<h3 class="text-2xl font-bold mb-4 text-white">Paint Protection</h3>
+<p class="text-secondary">Advanced protective solutions</p>
+</div>
+<div class="service-card-back">
+<h3 class="text-2xl font-bold mb-4 text-white">Paint Protection</h3>
+<p class="text-white">Premium paint protection films and coatings to shield your vehicle from environmental damage.</p>
+</div>
+</div>
+</div>
+<div class="service-card scroll-reveal">
+<div class="service-card-inner">
+<div class="service-card-front glass-effect">
+<div class="w-16 h-16 flex items-center justify-center text-primary mb-4">
+<i class="ri-brush-4-line ri-3x"></i>
+</div>
+<h3 class="text-2xl font-bold mb-4 text-white">Interior/Exterior Cleaning</h3>
+<p class="text-secondary">Complete detailing service</p>
+</div>
+<div class="service-card-back">
+<h3 class="text-2xl font-bold mb-4 text-white">Interior/Exterior Cleaning</h3>
+<p class="text-white">Thorough cleaning of all interior and exterior surfaces using professional-grade products.</p>
+</div>
+</div>
+</div>
+<div class="service-card scroll-reveal">
+<div class="service-card-inner">
+<div class="service-card-front glass-effect">
+<div class="w-16 h-16 flex items-center justify-center text-primary mb-4">
+<i class="ri-drop-line ri-3x"></i>
+</div>
+<h3 class="text-2xl font-bold mb-4 text-white">Polishing</h3>
+<p class="text-secondary">Professional surface enhancement</p>
+</div>
+<div class="service-card-back">
+<h3 class="text-2xl font-bold mb-4 text-white">Polishing</h3>
+<p class="text-white">Machine polishing to restore shine and eliminate minor imperfections from your vehicle's surface.</p>
+</div>
+</div>
+</div>
+<div class="service-card scroll-reveal">
+<div class="service-card-inner">
+<div class="service-card-front glass-effect">
+<div class="w-16 h-16 flex items-center justify-center text-primary mb-4">
+<i class="ri-brush-2-line ri-3x"></i>
+</div>
+<h3 class="text-2xl font-bold mb-4 text-white">Shampoo & Vacuum</h3>
+<p class="text-secondary">Deep carpet cleaning</p>
+</div>
+<div class="service-card-back">
+<h3 class="text-2xl font-bold mb-4 text-white">Shampoo & Vacuum</h3>
+<p class="text-white">Deep cleaning of carpets and upholstery using professional equipment and cleaning solutions.</p>
+</div>
+</div>
+</div>
+<div class="service-card scroll-reveal">
+<div class="service-card-inner">
+<div class="service-card-front glass-effect">
+<div class="w-16 h-16 flex items-center justify-center text-primary mb-4">
+<i class="ri-cloud-line ri-3x"></i>
+</div>
+<h3 class="text-2xl font-bold mb-4 text-white">Steam Cleaning</h3>
+<p class="text-secondary">Deep sanitization</p>
+</div>
+<div class="service-card-back">
+<h3 class="text-2xl font-bold mb-4 text-white">Steam Cleaning</h3>
+<p class="text-white">High-temperature steam cleaning for deep sanitization and stain removal from carpets and surfaces.</p>
+</div>
+</div>
+</div>
+<div class="service-card scroll-reveal">
+<div class="service-card-inner">
+<div class="service-card-front glass-effect">
+<div class="w-16 h-16 flex items-center justify-center text-primary mb-4">
+<i class="ri-water-flash-line ri-3x"></i>
+</div>
+<h3 class="text-2xl font-bold mb-4 text-white">Power Washing</h3>
+<p class="text-secondary">High-pressure cleaning</p>
+</div>
+<div class="service-card-back">
+<h3 class="text-2xl font-bold mb-4 text-white">Power Washing</h3>
+<p class="text-white">Professional power washing services for deep cleaning of exterior surfaces and tough stains.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="before-after" class="py-20 bg-black">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16 scroll-reveal">
+<h2 class="text-4xl md:text-5xl font-bold mb-4 text-white">Before & After Transformations</h2>
+<p class="text-xl text-secondary">Witness the remarkable transformations we deliver</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="relative overflow-hidden rounded-2xl shadow-lg">
+<img src="https://static.readdy.ai/image/2a5369abd46b0e0286e3d1c6578354e9/6d874efa16754e640554a49dca3a1486.jfif"
+alt="Before" class="w-full h-[400px] object-cover">
+<div class="absolute bottom-4 left-4 bg-red-500 text-white px-4 py-1 rounded-full text-sm font-semibold">BEFORE</div>
+</div>
+<div class="relative overflow-hidden rounded-2xl shadow-lg">
+<img src="https://static.readdy.ai/image/2a5369abd46b0e0286e3d1c6578354e9/812bdc02669c7274a5273c77c96f23ce.jfif"
+alt="After" class="w-full h-[400px] object-cover">
+<div class="absolute bottom-4 left-4 bg-green-500 text-white px-4 py-1 rounded-full text-sm font-semibold">AFTER</div>
+</div>
+</div>
+</div>
+</section>
+<section id="gallery" class="py-20 bg-gray-900">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16 scroll-reveal">
+<h2 class="text-4xl md:text-5xl font-bold mb-6 text-white">Gallery</h2>
+<div class="flex justify-center space-x-4 mb-8">
+<button class="px-6 py-2 !rounded-button bg-primary text-white filter-btn" data-filter="all">All</button>
+<button class="px-6 py-2 !rounded-button bg-gray-700 text-secondary hover:bg-primary hover:text-white transition-colors filter-btn" data-filter="auto">Auto</button>
+<button class="px-6 py-2 !rounded-button bg-gray-700 text-secondary hover:bg-primary hover:text-white transition-colors filter-btn" data-filter="marine">Marine</button>
+<button class="px-6 py-2 !rounded-button bg-gray-700 text-secondary hover:bg-primary hover:text-white transition-colors filter-btn" data-filter="restoration">Restoration</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="gallery-grid">
+<div class="gallery-item auto restoration" data-category="auto restoration">
+<img src="https://static.readdy.ai/image/2a5369abd46b0e0286e3d1c6578354e9/07fcdf73d920f4192947d58c1e388f7d.jfif"
+alt="Auto Detailing" class="w-full h-64 object-cover !rounded-lg">
+</div>
+<div class="gallery-item marine" data-category="marine">
+<img src="https://static.readdy.ai/image/2a5369abd46b0e0286e3d1c6578354e9/d1d6b84056c7e082075ccc059fd8e9c3.jfif"
+alt="Marine Detailing" class="w-full h-64 object-cover !rounded-lg">
+</div>
+<div class="gallery-item auto" data-category="auto">
+<img src="https://static.readdy.ai/image/2a5369abd46b0e0286e3d1c6578354e9/c79f5a69e0113689f65bc4571bc7a274.jfif"
+alt="Interior Detailing" class="w-full h-64 object-cover !rounded-lg">
+</div>
+<div class="gallery-item restoration" data-category="restoration">
+<img src="https://static.readdy.ai/image/2a5369abd46b0e0286e3d1c6578354e9/b5bdb9ea212cb5ec5362b9324449a531.jfif"
+alt="Paint Correction" class="w-full h-64 object-cover !rounded-lg">
+</div>
+<div class="gallery-item marine restoration" data-category="marine restoration">
+<img src="https://static.readdy.ai/image/2a5369abd46b0e0286e3d1c6578354e9/ecd06ce56e0fbadcc31dc5fcce5608f0.jfif"
+alt="Marine Restoration" class="w-full h-64 object-cover !rounded-lg">
+</div>
+<div class="gallery-item auto" data-category="auto">
+<img src="https://static.readdy.ai/image/2a5369abd46b0e0286e3d1c6578354e9/9595a5709b1525bc871b784254d02503.jfif"
+alt="Ceramic Coating" class="w-full h-64 object-cover !rounded-lg">
+</div>
+</div>
+</div>
+</section>
+<section id="testimonials" class="py-20 bg-black">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16 scroll-reveal">
+<h2 class="text-4xl md:text-5xl font-bold mb-6 text-white">What Our Clients Say</h2>
+</div>
+<div class="relative overflow-hidden">
+<div class="flex transition-transform duration-500 ease-in-out" id="testimonial-slider">
+<div class="testimonial-card active min-w-full p-8 !rounded-xl mx-4">
+<div class="flex items-center mb-6">
+<img src="https://readdy.ai/api/search-image?query=professional%20businessman%20portrait%20headshot%2C%20confident%20male%20executive%2C%20luxury%20car%20owner%2C%20premium%20client%2C%20sophisticated%20appearance%2C%20business%20professional&width=80&height=80&seq=client1&orientation=squarish"
+alt="Client" class="w-16 h-16 rounded-full mr-4 object-cover">
+<div>
+<h4 class="text-xl font-bold text-white">Michael Harrison</h4>
+<p class="text-secondary">Porsche 911 Turbo Owner</p>
+</div>
+</div>
+<div class="flex mb-4">
+<i class="ri-star-fill text-yellow-400 ri-lg"></i>
+<i class="ri-star-fill text-yellow-400 ri-lg"></i>
+<i class="ri-star-fill text-yellow-400 ri-lg"></i>
+<i class="ri-star-fill text-yellow-400 ri-lg"></i>
+<i class="ri-star-fill text-yellow-400 ri-lg"></i>
+</div>
+<p class="text-lg text-secondary italic">
+"OFKstyle transformed my Porsche beyond recognition. The paint correction was flawless, and the ceramic coating has kept it looking showroom fresh for over a year. Absolutely exceptional work!"
+</p>
+</div>
+<div class="testimonial-card min-w-full p-8 !rounded-xl mx-4">
+<div class="flex items-center mb-6">
+<img src="https://readdy.ai/api/search-image?query=elegant%20businesswoman%20portrait%2C%20professional%20female%20executive%2C%20luxury%20vehicle%20owner%2C%20sophisticated%20client%2C%20premium%20service%20customer&width=80&height=80&seq=client2&orientation=squarish"
+alt="Client" class="w-16 h-16 rounded-full mr-4 object-cover">
+<div>
+<h4 class="text-xl font-bold text-white">Sarah Chen</h4>
+<p class="text-secondary">Yacht Owner</p>
+</div>
+</div>
+<div class="flex mb-4">
+<i class="ri-star-fill text-yellow-400 ri-lg"></i>
+<i class="ri-star-fill text-yellow-400 ri-lg"></i>
+<i class="ri-star-fill text-yellow-400 ri-lg"></i>
+<i class="ri-star-fill text-yellow-400 ri-lg"></i>
+<i class="ri-star-fill text-yellow-400 ri-lg"></i>
+</div>
+<p class="text-lg text-secondary italic">
+"Their marine detailing service is unmatched. My yacht looks brand new after their comprehensive treatment. The attention to detail and professionalism is outstanding."
+</p>
+</div>
+<div class="testimonial-card min-w-full p-8 !rounded-xl mx-4">
+<div class="flex items-center mb-6">
+<img src="https://readdy.ai/api/search-image?query=distinguished%20gentleman%20portrait%2C%20luxury%20car%20collector%2C%20premium%20automotive%20enthusiast%2C%20sophisticated%20client%2C%20high-end%20service%20customer&width=80&height=80&seq=client3&orientation=squarish"
+alt="Client" class="w-16 h-16 rounded-full mr-4 object-cover">
+<div>
+<h4 class="text-xl font-bold text-white">David Rodriguez</h4>
+<p class="text-secondary">Ferrari Collection Owner</p>
+</div>
+</div>
+<div class="flex mb-4">
+<i class="ri-star-fill text-yellow-400 ri-lg"></i>
+<i class="ri-star-fill text-yellow-400 ri-lg"></i>
+<i class="ri-star-fill text-yellow-400 ri-lg"></i>
+<i class="ri-star-fill text-yellow-400 ri-lg"></i>
+<i class="ri-star-fill text-yellow-400 ri-lg"></i>
+</div>
+<p class="text-lg text-secondary italic">
+"I trust OFKstyle with my entire Ferrari collection. Their paint restoration work is museum quality, and they treat each vehicle like a priceless work of art."
+</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="faq" class="py-20 bg-gradient-to-b from-gray-900 to-black">
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16 scroll-reveal">
+<h2 class="text-4xl md:text-5xl font-bold mb-6 text-white">Frequently Asked Questions</h2>
+</div>
+<div class="space-y-4">
+<div class="faq-item glass-effect !rounded-lg">
+<button class="w-full p-6 text-left flex justify-between items-center faq-trigger">
+<span class="text-lg font-semibold text-white">How long does a complete detail take?</span>
+<div class="w-6 h-6 flex items-center justify-center text-primary">
+<i class="ri-add-line ri-lg faq-icon"></i>
+</div>
+</button>
+<div class="faq-content px-6 pb-6">
+<p class="text-secondary">A complete detail typically takes 4-8 hours depending on the vehicle's condition and the services requested. Paint correction and ceramic coating may require additional time.</p>
+</div>
+</div>
+<div class="faq-item glass-effect !rounded-lg">
+<button class="w-full p-6 text-left flex justify-between items-center faq-trigger">
+<span class="text-lg font-semibold text-white">Do you offer mobile services?</span>
+<div class="w-6 h-6 flex items-center justify-center text-primary">
+<i class="ri-add-line ri-lg faq-icon"></i>
+</div>
+</button>
+<div class="faq-content px-6 pb-6">
+<p class="text-secondary">Yes, we offer mobile detailing services for basic packages. However, advanced services like paint correction and ceramic coating are performed at our facility for optimal results.</p>
+</div>
+</div>
+<div class="faq-item glass-effect !rounded-lg">
+<button class="w-full p-6 text-left flex justify-between items-center faq-trigger">
+<span class="text-lg font-semibold text-white">What products do you use?</span>
+<div class="w-6 h-6 flex items-center justify-center text-primary">
+<i class="ri-add-line ri-lg faq-icon"></i>
+</div>
+</button>
+<div class="faq-content px-6 pb-6">
+<p class="text-secondary">We use only premium products from leading brands like Gtechniq, Chemical Guys, and Meguiar's. All products are professional-grade and safe for luxury vehicles.</p>
+</div>
+</div>
+<div class="faq-item glass-effect !rounded-lg">
+<button class="w-full p-6 text-left flex justify-between items-center faq-trigger">
+<span class="text-lg font-semibold text-white">Do you provide detailing services for boats?</span>
+<div class="w-6 h-6 flex items-center justify-center text-primary">
+<i class="ri-add-line ri-lg faq-icon"></i>
+</div>
+</button>
+<div class="faq-content px-6 pb-6">
+<p class="text-secondary">Yes! We specialize in professional boat detailing, including washing, polishing, ceramic coating, paint protection, interior/exterior cleaning, and more to keep your boat in excellent condition.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="contact" class="py-20 bg-black">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16 scroll-reveal">
+<h2 class="text-4xl md:text-5xl font-bold mb-6 text-white">Contact & Booking</h2>
+<p class="text-xl text-secondary">Ready to experience the OFKstyle difference?</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div class="scroll-reveal">
+<form class="space-y-6" data-readdy-form id="contact-form">
+<div class="relative">
+<input type="text" name="fullName" placeholder=" " required class="form-input w-full p-4 bg-gray-800 border border-gray-700 !rounded-lg text-white focus:border-primary focus:outline-none transition-colors">
+<label class="floating-label">Full Name</label>
+</div>
+<div class="relative">
+<input type="email" name="email" placeholder=" " required class="form-input w-full p-4 bg-gray-800 border border-gray-700 !rounded-lg text-white focus:border-primary focus:outline-none transition-colors">
+<label class="floating-label">Email Address</label>
+</div>
+<div class="relative">
+<input type="tel" name="phone" placeholder=" " required class="form-input w-full p-4 bg-gray-800 border border-gray-700 !rounded-lg text-white focus:border-primary focus:outline-none transition-colors">
+<label class="floating-label">Phone Number</label>
+</div>
+<div class="relative">
+<input type="text" name="vehicleType" placeholder=" " required class="form-input w-full p-4 bg-gray-800 border border-gray-700 !rounded-lg text-white focus:border-primary focus:outline-none transition-colors">
+<label class="floating-label">Vehicle Type</label>
+</div>
+<div class="relative">
+<textarea name="requirements" placeholder=" " rows="4" maxlength="500" required class="form-input w-full p-4 bg-gray-800 border border-gray-700 !rounded-lg text-white focus:border-primary focus:outline-none transition-colors resize-none"></textarea>
+<label class="floating-label">Service Requirements</label>
+<div class="text-xs text-secondary absolute bottom-2 right-4">
+<span id="char-count">0</span>/500
+</div>
+</div>
+<button type="submit" class="w-full bg-primary hover:bg-blue-700 text-white py-4 !rounded-button text-lg font-semibold transition-all duration-300 ripple-effect whitespace-nowrap">
+Book Appointment
+</button>
+</form>
+</div>
+<div class="scroll-reveal">
+<div class="h-96 bg-gray-800 !rounded-xl overflow-hidden relative" style="background-image: url('https://public.readdy.ai/gen_page/map_placeholder_1280x720.png'); background-size: cover; background-position: center;">
+<div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+<div class="text-center text-white">
+<div class="w-12 h-12 flex items-center justify-center text-primary mb-4 mx-auto">
+<i class="ri-map-pin-line ri-2x"></i>
+</div>
+<h3 class="text-xl font-bold mb-2">Mobile Service Area</h3>
+<p class="text-secondary">Mobile marine & auto detailing<br>Serving the entire GTA</p>
+</div>
+</div>
+</div>
+<div class="mt-8 space-y-4">
+<div class="flex items-center">
+<div class="w-12 h-12 flex items-center justify-center text-primary mr-4">
+<i class="ri-phone-line ri-xl"></i>
+</div>
+<div>
+<h4 class="text-white font-semibold">Phone</h4>
+<p class="text-secondary">(226) 978-7464</p>
+</div>
+</div>
+<div class="flex items-center">
+<div class="w-12 h-12 flex items-center justify-center text-primary mr-4">
+<i class="ri-mail-line ri-xl"></i>
+</div>
+<div>
+<h4 class="text-white font-semibold">Email</h4>
+<p class="text-secondary">ofkstyle@gmail.com</p>
+</div>
+</div>
+<div class="flex items-center">
+<div class="w-12 h-12 flex items-center justify-center text-primary mr-4">
+<i class="ri-time-line ri-xl"></i>
+</div>
+<div>
+<h4 class="text-white font-semibold">Hours</h4>
+<p class="text-secondary">Sunday-Friday: 8AM-6PM<br>Sat: By Appointment</p>
+</div>
+</div>
+<div class="flex items-center">
+<div class="w-12 h-12 flex items-center justify-center text-primary mr-4">
+<i class="ri-map-2-line ri-xl"></i>
+</div>
+<div>
+<h4 class="text-white font-semibold">Service Areas</h4>
+<div class="flex flex-wrap gap-2 mt-2">
+<span class="px-3 py-1 bg-gray-800 text-secondary !rounded-full text-sm">Oakville</span>
+<span class="px-3 py-1 bg-gray-800 text-secondary !rounded-full text-sm">Surrounding Areas</span>
+<span class="px-3 py-1 bg-gray-800 text-secondary !rounded-full text-sm">Barrie</span>
+<span class="px-3 py-1 bg-gray-800 text-secondary !rounded-full text-sm">Hamilton</span>
+<span class="px-3 py-1 bg-gray-800 text-secondary !rounded-full text-sm">Innisfil</span>
+<span class="px-3 py-1 bg-gray-800 text-secondary !rounded-full text-sm">Niagara</span>
+<span class="px-3 py-1 bg-gray-800 text-secondary !rounded-full text-sm">Toronto</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<footer class="bg-gray-900 py-12">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+<div>
+<div class="flex items-center mb-4">
+<img src="https://static.readdy.ai/image/2a5369abd46b0e0286e3d1c6578354e9/4e318a4372b67573177eab3b39345e22.jfif" alt="Logo" class="h-20">
+</div>
+<p class="text-secondary mb-4">Premium automotive and marine detailing services for discerning enthusiasts.</p>
+<div class="flex space-x-4">
+<a href="https://www.facebook.com/p/OFKstyle-Detailing-61576130788284/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 flex items-center justify-center bg-gray-800 hover:bg-primary !rounded-lg transition-colors">
+<i class="ri-facebook-line text-white"></i>
+</a>
+<a href="https://www.instagram.com/ofkstyle_detailing/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 flex items-center justify-center bg-gray-800 hover:bg-primary !rounded-lg transition-colors">
+<i class="ri-instagram-line text-white"></i>
+</a>
+<a href="https://share.google/G30BNv47lhJS83el6" target="_blank" rel="noopener noreferrer" class="w-10 h-10 flex items-center justify-center bg-gray-800 hover:bg-primary !rounded-lg transition-colors">
+<i class="ri-google-fill text-white"></i>
+</a>
+</div>
+</div>
+<div>
+<h4 class="text-white font-semibold mb-4">Services</h4>
+<ul class="space-y-2 text-secondary">
+<li><a href="#" class="hover:text-primary transition-colors">Auto Detailing</a></li>
+<li><a href="#" class="hover:text-primary transition-colors">Paint Restoration</a></li>
+<li><a href="#" class="hover:text-primary transition-colors">Marine Services</a></li>
+<li><a href="#" class="hover:text-primary transition-colors">Ceramic Coating</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-white font-semibold mb-4">Company</h4>
+<ul class="space-y-2 text-secondary">
+<li><a href="#" class="hover:text-primary transition-colors">About Us</a></li>
+<li><a href="#" class="hover:text-primary transition-colors">Gallery</a></li>
+<li><a href="#" class="hover:text-primary transition-colors">Testimonials</a></li>
+<li><a href="#" class="hover:text-primary transition-colors">Contact</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-white font-semibold mb-4">Contact Info</h4>
+<ul class="space-y-2 text-secondary">
+<li>Mobile marine & auto detailing —</li>
+<li>we come to you at your dock,</li>
+<li>marina, or location</li>
+<li>Serving the entire GTA</li>
+<li>(226) 978-7464</li>
+<li>ofkstyle@gmail.com</li>
+</ul>
+</div>
+</div>
+<div class="border-t border-gray-800 mt-8 pt-8 text-center text-secondary">
+<p>&copy; 2025 OFKstyle Detailing. All rights reserved. Design & Developed by <a href="https://cortexpertssolutions.com/" target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-colors">CorteXpert Business Solutions</a></p>
+</div>
+</div>
+</footer>
+<button id="back-to-top" class="fixed bottom-8 right-8 w-12 h-12 bg-primary hover:bg-blue-700 text-white !rounded-full shadow-lg transition-all duration-300 opacity-0 pointer-events-none">
+<div class="w-full h-full flex items-center justify-center">
+<i class="ri-arrow-up-line"></i>
+</div>
+</button>
+<script id="performance-optimizations">
+document.addEventListener('DOMContentLoaded', function() {
+const images = document.querySelectorAll('img[src*="readdy.ai"]');
+images.forEach(img => {
+img.classList.add('lazy-load');
+img.addEventListener('load', () => img.classList.add('loaded'));
+});
+const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+if (mediaQuery.matches) {
+document.documentElement.style.setProperty('--animate-duration', '0.01ms');
+}
+let observer = new IntersectionObserver((entries) => {
+entries.forEach(entry => {
+if (entry.isIntersecting) {
+entry.target.classList.add('loaded');
+observer.unobserve(entry.target);
+}
+});
+});
+images.forEach(img => observer.observe(img));
+});
+</script>
+<script id="scroll-animations">
+document.addEventListener('DOMContentLoaded', function() {
+const observerOptions = {
+threshold: 0.1,
+rootMargin: '0px 0px -50px 0px'
+};
+const observer = new IntersectionObserver(function(entries) {
+entries.forEach(entry => {
+if (entry.isIntersecting) {
+entry.target.classList.add('revealed');
+}
+});
+}, observerOptions);
+document.querySelectorAll('.scroll-reveal').forEach(el => {
+observer.observe(el);
+});
+});
+</script>
+<script id="counter-animation">
+document.addEventListener('DOMContentLoaded', function() {
+function animateCounter(element) {
+const target = parseInt(element.getAttribute('data-count'));
+const duration = 2000;
+const increment = target / (duration / 16);
+let current = 0;
+const timer = setInterval(() => {
+current += increment;
+if (current >= target) {
+element.textContent = target + (target === 100 ? '%' : '');
+clearInterval(timer);
+} else {
+element.textContent = Math.floor(current);
+}
+}, 16);
+}
+const counterObserver = new IntersectionObserver(function(entries) {
+entries.forEach(entry => {
+if (entry.isIntersecting) {
+const counters = entry.target.querySelectorAll('[data-count]');
+counters.forEach(counter => {
+if (!counter.classList.contains('animated')) {
+counter.classList.add('animated');
+animateCounter(counter);
+}
+});
+}
+});
+});
+document.querySelectorAll('.scroll-reveal').forEach(el => {
+if (el.querySelector('[data-count]')) {
+counterObserver.observe(el);
+}
+});
+});
+</script>
+<script id="gallery-filter">
+document.addEventListener('DOMContentLoaded', function() {
+const filterBtns = document.querySelectorAll('.filter-btn');
+const galleryItems = document.querySelectorAll('.gallery-item');
+filterBtns.forEach(btn => {
+btn.addEventListener('click', function() {
+const filter = this.getAttribute('data-filter');
+filterBtns.forEach(b => {
+b.classList.remove('bg-primary', 'text-white');
+b.classList.add('bg-gray-700', 'text-secondary');
+});
+this.classList.remove('bg-gray-700', 'text-secondary');
+this.classList.add('bg-primary', 'text-white');
+galleryItems.forEach(item => {
+if (filter === 'all' || item.classList.contains(filter)) {
+item.style.display = 'block';
+setTimeout(() => {
+item.style.opacity = '1';
+item.style.transform = 'scale(1)';
+}, 100);
+} else {
+item.style.opacity = '0';
+item.style.transform = 'scale(0.8)';
+setTimeout(() => {
+item.style.display = 'none';
+}, 300);
+}
+});
+});
+});
+});
+</script>
+<script id="testimonial-carousel">
+document.addEventListener('DOMContentLoaded', function() {
+const slider = document.getElementById('testimonial-slider');
+const cards = document.querySelectorAll('.testimonial-card');
+let currentIndex = 0;
+function showSlide(index) {
+const offset = -index * 100;
+slider.style.transform = `translateX(${offset}%)`;
+cards.forEach((card, i) => {
+card.classList.toggle('active', i === index);
+});
+}
+function nextSlide() {
+currentIndex = (currentIndex + 1) % cards.length;
+showSlide(currentIndex);
+}
+setInterval(nextSlide, 5000);
+});
+</script>
+<script id="faq-accordion">
+document.addEventListener('DOMContentLoaded', function() {
+const faqTriggers = document.querySelectorAll('.faq-trigger');
+faqTriggers.forEach(trigger => {
+trigger.addEventListener('click', function() {
+const faqItem = this.parentElement;
+const icon = this.querySelector('.faq-icon');
+const isActive = faqItem.classList.contains('active');
+document.querySelectorAll('.faq-item').forEach(item => {
+item.classList.remove('active');
+item.querySelector('.faq-icon').classList.remove('ri-subtract-line');
+item.querySelector('.faq-icon').classList.add('ri-add-line');
+});
+if (!isActive) {
+faqItem.classList.add('active');
+icon.classList.remove('ri-add-line');
+icon.classList.add('ri-subtract-line');
+}
+});
+});
+});
+</script>
+<script id="navbar-scroll">
+document.addEventListener('DOMContentLoaded', function() {
+const navbar = document.getElementById('navbar');
+const backToTop = document.getElementById('back-to-top');
+window.addEventListener('scroll', function() {
+if (window.scrollY > 100) {
+navbar.classList.add('glass-effect');
+backToTop.classList.remove('opacity-0', 'pointer-events-none');
+} else {
+navbar.classList.remove('glass-effect');
+backToTop.classList.add('opacity-0', 'pointer-events-none');
+}
+});
+backToTop.addEventListener('click', function() {
+window.scrollTo({
+top: 0,
+behavior: 'smooth'
+});
+});
+});
+</script>
+<script id="smooth-scroll">
+document.addEventListener('DOMContentLoaded', function() {
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+anchor.addEventListener('click', function(e) {
+e.preventDefault();
+const target = document.querySelector(this.getAttribute('href'));
+if (target) {
+target.scrollIntoView({
+behavior: 'smooth',
+block: 'start'
+});
+}
+});
+});
+});
+</script>
+<script id="mobile-menu">
+document.addEventListener('DOMContentLoaded', function() {
+const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+const navbar = document.getElementById('navbar');
+mobileMenuBtn.addEventListener('click', function() {
+console.log('Mobile menu clicked');
+});
+});
+</script>
+<script id="form-submission">
+document.addEventListener('DOMContentLoaded', function() {
+const form = document.getElementById('contact-form');
+const textarea = form.querySelector('textarea[name="requirements"]');
+const charCount = document.getElementById('char-count');
+textarea.addEventListener('input', function() {
+const count = this.value.length;
+charCount.textContent = count;
+if (count > 500) {
+this.value = this.value.substring(0, 500);
+charCount.textContent = 500;
+}
+});
+form.addEventListener('submit', async function(e) {
+e.preventDefault();
+const submitButton = form.querySelector('button[type="submit"]');
+const originalText = submitButton.textContent;
+submitButton.disabled = true;
+submitButton.innerHTML = '<i class="ri-loader-4-line ri-spin"></i> Sending...';
+try {
+const formData = new FormData(form);
+const response = await fetch('https://readdy.ai/api/form/d2hp794n7f1i1qcvme70', {
+method: 'POST',
+headers: {
+'Content-Type': 'application/x-www-form-urlencoded',
+},
+body: new URLSearchParams(formData).toString()
+});
+if (response.ok) {
+submitButton.innerHTML = '<i class="ri-check-line"></i> Message Sent!';
+submitButton.classList.add('bg-green-600');
+form.reset();
+setTimeout(() => {
+submitButton.disabled = false;
+submitButton.textContent = originalText;
+submitButton.classList.remove('bg-green-600');
+}, 3000);
+} else {
+throw new Error('Submission failed');
+}
+} catch (error) {
+submitButton.innerHTML = '<i class="ri-error-warning-line"></i> Failed to Send';
+submitButton.classList.add('bg-red-600');
+setTimeout(() => {
+submitButton.disabled = false;
+submitButton.textContent = originalText;
+submitButton.classList.remove('bg-red-600');
+}, 3000);
+}
+});
+});
+</script>
+</body>
+</html>
